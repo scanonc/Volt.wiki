@@ -39,7 +39,7 @@ Además, se implementan los siguientes patrones de diseño:
 
 ---
 
-# 👥 Equipo de Desarrollo
+# Equipo de Desarrollo
 
 | Integrante 
 |------------|---------------------------|
