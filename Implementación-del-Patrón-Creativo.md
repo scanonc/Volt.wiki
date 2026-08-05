@@ -1,5 +1,3 @@
-# Implementación del Patrón Creacional
-
 ## Módulo
 
 **Procesamiento de Pedidos**
