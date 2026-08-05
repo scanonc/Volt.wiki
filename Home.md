@@ -41,8 +41,6 @@ Además, se implementan los siguientes patrones de diseño:
 
 # Equipo de Desarrollo
 
-| Integrante 
-|------------|---------------------------|
-| Mariana Patiño Arboleda
-| Sebastian cañon cuartas
-| Fabiola Valencia Barrios 
+Mariana Patiño Arboleda
+Sebastian cañon cuartas
+Fabiola Valencia Barrios 
