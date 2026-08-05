@@ -16,7 +16,8 @@ Para solucionar este problema se implementó una arquitectura por capas utilizan
 
 ---
 
-# Diagrama de Clases
+# Diagrama de Clases.
+## Enfocado en la optimización que le realizamos al proyecto.
 
 ```mermaid
 classDiagram
