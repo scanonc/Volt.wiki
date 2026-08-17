@@ -31,16 +31,15 @@ La arquitectura del sistema está organizada para facilitar el mantenimiento, la
 - [Arquitectura](Arquitectura)
 - [Patrones de Diseño](Patrones-de-Diseño)
 
-### API y funcionamiento
+### API 
 
 - [API](API)
-- [Diagrama de Secuencia](Diagrama-de-Secuencia)
 
 ### Inteligencia Artificial
 
 - [Asesor Virtual](Asesor-Virtual)
 
-### Instalación y pruebas
+### Instalación 
 
 - [Instalación y Ejecución](Instalacion-y-Ejecucion)
 
