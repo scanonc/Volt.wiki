@@ -29,17 +29,13 @@ La arquitectura del sistema está organizada para facilitar el mantenimiento, la
 ### Arquitectura y diseño
 
 - [Arquitectura](Arquitectura)
-- [Estructura de Carpetas](Estructura-de-Carpetas)
-- [Modelo de Datos](Modelo-de-Datos)
 - [Patrones de Diseño](Patrones-de-Diseño)
 
 ### API y funcionamiento
 
 - [API](API)
 - [API Gateway](API-Gateway)
-- [Flujo de Pedidos](Flujo-de-Pedidos)
 - [Diagrama de Secuencia](Diagrama-de-Secuencia)
-- [Lógica de Negocio](Logica-de-Negocio)
 
 ### Inteligencia Artificial
 
@@ -49,7 +45,6 @@ La arquitectura del sistema está organizada para facilitar el mantenimiento, la
 ### Instalación y pruebas
 
 - [Instalación y Ejecución](Instalacion-y-Ejecucion)
-- [Pruebas](Pruebas)
 
 ### Entregas
 
