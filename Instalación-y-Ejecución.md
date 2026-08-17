@@ -18,4 +18,4 @@ Se recomienda utilizar un entorno virtual de Python para instalar las dependenci
 Clonar el repositorio desde GitHub:
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone [<URL_DEL_REPOSITORIO>](https://github.com/scanonc/Volt.git)
