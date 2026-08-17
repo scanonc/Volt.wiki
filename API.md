@@ -5,7 +5,3 @@ Volt cuenta con una API REST desarrollada utilizando **Django REST Framework**. 
 
 Las funcionalidades principales están relacionadas con la consulta del catálogo y la creación de pedidos.
 
-La API utiliza el prefijo:
-
-```text
-/api/
