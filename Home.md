@@ -34,13 +34,11 @@ La arquitectura del sistema está organizada para facilitar el mantenimiento, la
 ### API y funcionamiento
 
 - [API](API)
-- [API Gateway](API-Gateway)
 - [Diagrama de Secuencia](Diagrama-de-Secuencia)
 
 ### Inteligencia Artificial
 
 - [Asesor Virtual](Asesor-Virtual)
-- [Búsqueda Semántica](Busqueda-Semantica)
 
 ### Instalación y pruebas
 
