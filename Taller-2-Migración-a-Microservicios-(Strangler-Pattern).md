@@ -40,6 +40,18 @@ Finalmente, **Nginx** actúa como punto de entrada y permite enrutar las solicit
 
 De esta manera, la funcionalidad de Notificaciones queda separada técnicamente del monolito, permitiendo realizar cambios en este módulo sin modificar directamente el núcleo de la aplicación Django.
 
+<img width="548" height="925" alt="image" src="https://github.com/user-attachments/assets/720bfc3d-69bb-439b-a423-ac412d1c8ed4" />
+
+### Nueva arquitectura
+
+La nueva arquitectura mantiene el monolito desarrollado en Django y agrega un microservicio independiente desarrollado en Flask para gestionar la funcionalidad de **Notificaciones**.
+
+**Nginx** funciona como punto de entrada y se encarga de enrutar las solicitudes según la ruta solicitada. Las rutas existentes bajo `/api/v1/` continúan siendo atendidas por Django, mientras que la ruta `/api/v2/notifications/` es dirigida al nuevo microservicio Flask.
+
+Django mantiene las funcionalidades principales del sistema, como productos, categorías, carrito, pedidos, inventario y direcciones. Por su parte, Flask se encarga de procesar las solicitudes relacionadas con las notificaciones.
+
+Esta configuración permite que ambos frameworks coexistan dentro de la misma arquitectura y representa la aplicación del **Strangler Pattern**, ya que una funcionalidad del monolito se extrae progresivamente hacia un servicio independiente sin reemplazar todo el sistema de una sola vez.
+
 
 
 
