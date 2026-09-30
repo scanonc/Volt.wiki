@@ -96,6 +96,10 @@ Con esta configuración, Nginx permite que ambos frameworks coexistan dentro de 
 * `/static/` → Archivos estáticos.
 * Las demás rutas → Django.
 
+### Captura del MicroServicio
+
+<img width="1033" height="576" alt="image" src="https://github.com/user-attachments/assets/2c3f3fb9-b24c-4303-81ba-7c742048c6c4" />
+
 
 
 
