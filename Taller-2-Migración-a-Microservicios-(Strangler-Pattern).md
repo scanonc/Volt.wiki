@@ -40,3 +40,6 @@ Finalmente, **Nginx** actúa como punto de entrada y permite enrutar las solicit
 
 De esta manera, la funcionalidad de Notificaciones queda separada técnicamente del monolito, permitiendo realizar cambios en este módulo sin modificar directamente el núcleo de la aplicación Django.
 
+
+
+
