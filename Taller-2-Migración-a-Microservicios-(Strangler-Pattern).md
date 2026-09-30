@@ -25,3 +25,18 @@ Es una funcionalidad relativamente estable y de bajo consumo de recursos. Está 
 
 **Notificaciones:**
 Puede evolucionar con nuevos tipos de avisos y canales. Su procesamiento puede realizarse de manera independiente y presenta **menor dependencia** de las operaciones centrales de la base de datos.
+
+### 2. Separación técnica
+
+La separación técnica se realizó aplicando el patrón **Strangler**, manteniendo el monolito principal desarrollado en Django y extrayendo la funcionalidad de **Notificaciones** a un microservicio independiente desarrollado en **Flask**.
+
+El sistema principal continúa gestionando las funcionalidades de productos, categorías, carrito, pedidos, inventario y direcciones. La funcionalidad de notificaciones se desacopló para que pueda ejecutarse y evolucionar de manera independiente.
+
+El microservicio de notificaciones se ejecuta en un contenedor independiente mediante **Docker** y expone sus propios endpoints para recibir y procesar las solicitudes relacionadas con las notificaciones.
+
+La comunicación entre Django y el microservicio se realiza mediante solicitudes HTTP. Cuando el monolito necesita generar una notificación, envía la solicitud al servicio de Flask, que se encarga de procesarla.
+
+Finalmente, **Nginx** actúa como punto de entrada y permite enrutar las solicitudes hacia el servicio correspondiente, manteniendo el funcionamiento del monolito mientras la nueva funcionalidad opera como un servicio independiente.
+
+De esta manera, la funcionalidad de Notificaciones queda separada técnicamente del monolito, permitiendo realizar cambios en este módulo sin modificar directamente el núcleo de la aplicación Django.
+
