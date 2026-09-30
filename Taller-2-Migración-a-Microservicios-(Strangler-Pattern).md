@@ -40,9 +40,10 @@ Finalmente, **Nginx** actúa como punto de entrada y permite enrutar las solicit
 
 De esta manera, la funcionalidad de Notificaciones queda separada técnicamente del monolito, permitiendo realizar cambios en este módulo sin modificar directamente el núcleo de la aplicación Django.
 
+###3. Nueva arquitectura
+
 <img width="548" height="925" alt="image" src="https://github.com/user-attachments/assets/720bfc3d-69bb-439b-a423-ac412d1c8ed4" />
 
-### Nueva arquitectura
 
 La nueva arquitectura mantiene el monolito desarrollado en Django y agrega un microservicio independiente desarrollado en Flask para gestionar la funcionalidad de **Notificaciones**.
 
