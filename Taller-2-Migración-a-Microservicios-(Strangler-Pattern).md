@@ -40,18 +40,62 @@ Finalmente, **Nginx** actúa como punto de entrada y permite enrutar las solicit
 
 De esta manera, la funcionalidad de Notificaciones queda separada técnicamente del monolito, permitiendo realizar cambios en este módulo sin modificar directamente el núcleo de la aplicación Django.
 
-###3. Nueva arquitectura
+### 3. Nueva arquitectura
 
 <img width="548" height="925" alt="image" src="https://github.com/user-attachments/assets/720bfc3d-69bb-439b-a423-ac412d1c8ed4" />
 
 
-La nueva arquitectura mantiene el monolito desarrollado en Django y agrega un microservicio independiente desarrollado en Flask para gestionar la funcionalidad de **Notificaciones**.
+## Orquestación del tráfico con Nginx
 
-**Nginx** funciona como punto de entrada y se encarga de enrutar las solicitudes según la ruta solicitada. Las rutas existentes bajo `/api/v1/` continúan siendo atendidas por Django, mientras que la ruta `/api/v2/notifications/` es dirigida al nuevo microservicio Flask.
+Nginx se utiliza como punto de entrada de la aplicación y se encarga de enrutar las solicitudes hacia el servicio correspondiente. Las rutas existentes de la API (`/api/v1/`) continúan siendo atendidas por Django, mientras que la nueva ruta `/api/v2/notifications/` es dirigida al microservicio de notificaciones desarrollado en Flask.
 
-Django mantiene las funcionalidades principales del sistema, como productos, categorías, carrito, pedidos, inventario y direcciones. Por su parte, Flask se encarga de procesar las solicitudes relacionadas con las notificaciones.
+La configuración utilizada es la siguiente:
 
-Esta configuración permite que ambos frameworks coexistan dentro de la misma arquitectura y representa la aplicación del **Strangler Pattern**, ya que una funcionalidad del monolito se extrae progresivamente hacia un servicio independiente sin reemplazar todo el sistema de una sola vez.
+```nginx
+events {}
+
+http {
+    include /etc/nginx/mime.types;
+
+    server {
+        listen 80;
+        client_max_body_size 1m;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        location = /api/v2/notifications {
+            return 308 /api/v2/notifications/;
+        }
+
+        location /api/v2/notifications/ {
+            proxy_pass http://notifications:5000;
+        }
+
+        location /api/v1/ {
+            proxy_pass http://django:8000;
+        }
+
+        location /static/ {
+            alias /static/;
+        }
+
+        location / {
+            proxy_pass http://django:8000;
+        }
+    }
+}
+```
+
+Con esta configuración, Nginx permite que ambos frameworks coexistan dentro de la misma arquitectura:
+
+* `/api/v1/` → Django.
+* `/api/v2/notifications/` → Flask.
+* `/static/` → Archivos estáticos.
+* Las demás rutas → Django.
+
 
 
 
